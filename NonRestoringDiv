@@ -1,0 +1,24 @@
+n = 4
+Q = int(input("Enter Dividend (0-15): "))
+M = int(input("Enter Divisor (1-15): "))
+A = 0
+print("\nStep\tA\tQ")
+for i in range(n):
+    # Left shift (A,Q)
+    A = (A << 1) | ((Q >> (n - 1)) & 1)
+    Q = (Q << 1) & ((1 << n) - 1)
+    if A >= 0:
+        A = A - M
+    else:
+        A = A + M
+    if A >= 0:
+        Q = Q | 1      # Set Q0 = 1
+    else:
+        Q = Q & (~1)   # Set Q0 = 0
+
+    print(f"{i+1}\t{A}\t{Q}")
+# Final correction
+if A < 0:
+    A = A + M
+print("\nQuotient =", Q)
+print("Remainder =", A)
